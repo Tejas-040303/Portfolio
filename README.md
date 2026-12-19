@@ -1,57 +1,51 @@
-# Portfolio
+# Tejas Sunil Pawar | Portfolio
 
-My personal portfolio — a single-page React site with a hero banner, skills, selected projects, education and a working contact form.
+My portfolio covers my work in identity and access management at _VOIS India, including a Java utility for processing group and entitlement changes in batches. Two case studies explore [IRIS AI Assistant](https://github.com/Tejas-040303/iris-ai-assistant) and [ChefConnect](https://github.com/Tejas-040303/ChefConnect-BE).
 
-**Live:** [portfolio-tejas-projects-98fc7e33.vercel.app](https://portfolio-tejas-projects-98fc7e33.vercel.app)
+## Run locally
 
----
+Use Node.js 24 and npm. Run these commands from the repository root.
 
-## Sections
-
-| Section | Component |
-| :--- | :--- |
-| Hero banner with social links | `Banner.js` |
-| Skills | `Skills.js` |
-| Projects carousel | `Projects.js`, `ProjectCard.js` |
-| Education | `EducationCard.js` |
-| Contact form | `Contact.js` |
-| Navigation and footer | `NavBar.js`, `Footer.js` |
-
-## Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| UI | React 18 · Create React App 5 |
-| Styling | Bootstrap 5 · react-bootstrap · animate.css |
-| Motion | react-on-screen (scroll reveal) · react-multi-carousel |
-| Routing | react-router-dom with hash links |
-| Contact form | Express (`server.js`) · Nodemailer · Google APIs |
-| Newsletter | react-mailchimp-subscribe |
-
-## Run it
-
-```bash
-cd personal-portfolio
-npm install
-npm start          # http://localhost:3000
+```sh
+npm ci
+npm run dev
 ```
 
-The contact form posts to a small Express server, which needs its mail credentials in the environment:
+Open the local address printed by Vite. The site requires no environment variables or backend. Email links open the visitor’s mail app.
 
-```bash
-node server.js
+## Production build
+
+```sh
+npm run build
+npm run preview
 ```
 
-The resume is served from `public/Resume.pdf`.
+Vite outputs the static site to `dist/`. The build uses relative asset URLs so it can be served from a subdirectory.
 
-## Deploy
+## How it works
 
-Built with `npm run build` and deployed to Vercel.
+Vite renders project cards, experience dates, skills and social links into HTML at build time. The interactive Three.js globe loads separately. A static SVG is available when WebGL is unavailable or a visitor prefers reduced motion.
 
-> `build/` is committed to this repository. It should not be — Vercel builds from source, and a committed build directory makes every diff unreadable. Removing it is the first cleanup worth doing.
+| File | What to edit |
+| --- | --- |
+| `index.html` | Introduction, biography, work highlights, education and metadata |
+| `src/content.js` | Profile links, roles, projects and skills |
+| `vite.config.js` | HTML generation for reusable sections |
+| `src/main.js` | Navigation, profile link copying and optional module loading |
+| `src/scene.js` | Globe, particles and orbit rings |
+| `src/motion.js` | GSAP transitions, Lenis scrolling and card interactions |
+| `src/covers.js` | IRIS waveform illustration |
+| `src/style.css` | Responsive layout and appearance |
+| `public/` | Portrait, Manrope font and license, favicon, fallback graphic and search files |
 
-## Next
+## Deploy on Vercel
 
-- Delete `build/` from version control and add it to `.gitignore`.
-- Add a `.env.example` for the contact server.
-- Move the project cards into a data file, so adding a project is one object rather than a component edit.
+1. Select the branch containing this version. Set the project root to the repository root, replacing any previous `personal-portfolio` setting.
+2. Select Vite, use `npm run build` and set the output directory to `dist`. The included `vercel.json` configures response headers.
+3. Before public launch, replace the current Sites URL in `index.html`, `public/robots.txt` and `public/sitemap.xml` with the final HTTPS address. Check the canonical URL, social image and sitemap after deploying.
+
+## Earlier version
+
+The [previous React implementation](https://github.com/Tejas-040303/Portfolio/tree/3878c03dbe047294c3b89198e2ccc29c2917a78d/personal-portfolio) remains available in Git history.
+
+[GitHub](https://github.com/Tejas-040303) · [LinkedIn](https://www.linkedin.com/in/tejas-sunil-pawar/)
