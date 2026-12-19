@@ -1,5 +1,9 @@
 # Tejas Sunil Pawar | Portfolio
 
+**[View the live portfolio](https://tejas-pawar-portfolio.loyalsage16384.chatgpt.site/)**
+
+I built this portfolio with [OpenAI Codex](https://openai.com/codex/), which helped design the layout, implement the interactive Three.js globe and test the navigation.
+
 My portfolio covers my work in identity and access management at _VOIS India, including a Java utility for processing group and entitlement changes in batches. Two case studies explore [IRIS AI Assistant](https://github.com/Tejas-040303/iris-ai-assistant) and [ChefConnect](https://github.com/Tejas-040303/ChefConnect-BE).
 
 ## Run locally
@@ -42,7 +46,7 @@ Vite renders project cards, experience dates, skills and social links into HTML 
 
 1. Select the branch containing this version. Set the project root to the repository root, replacing any previous `personal-portfolio` setting.
 2. Select Vite, use `npm run build` and set the output directory to `dist`. The included `vercel.json` configures response headers.
-3. Before public launch, replace the current Sites URL in `index.html`, `public/robots.txt` and `public/sitemap.xml` with the final HTTPS address. Check the canonical URL, social image and sitemap after deploying.
+3. If you move the site to a new domain, replace the current Sites URL in `index.html`, `public/robots.txt` and `public/sitemap.xml` with the final HTTPS address. Check the canonical URL, social image and sitemap after deploying.
 
 ## Earlier version
 
